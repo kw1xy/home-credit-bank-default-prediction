@@ -13,17 +13,19 @@ An end-to-end credit risk analysis and default prediction model built on the Hom
 - Education level is a strong risk signal: default rate ranges from 1.8% (academic degree) to 10.9% (lower secondary education)
 
 **Model:** LightGBM classifier with balanced class weighting, trained on a proper three-way train/validation/test split (early stopping on validation, final evaluation on a held-out test set).
-- **ROC-AUC (test set): 0.759**
+- **ROC-AUC (test set): 0.757**
 
 **Stability check (Cross-Validation):** a single train/test split can produce a misleadingly optimistic or pessimistic score. To confirm the result wasn't an artifact of one particular split, the model was re-evaluated using Stratified 5-Fold Cross-Validation.
-- **Mean ROC-AUC: 0.7552 ± 0.0037** across folds — confirms the model's performance is stable, not a product of a lucky split
+- **Mean ROC-AUC: 0.7536 ± 0.0033** across folds — confirms the model's performance is stable, not a product of a lucky split
 
-**Calibration:** raw model probabilities were poorly calibrated (Brier Score = 0.189) as a side effect of class balancing. Applying isotonic regression improved calibration substantially:
-- **Brier Score: 0.189 → 0.068**
+**Calibration:** raw model probabilities were poorly calibrated (Brier Score = 0.187) as a side effect of class balancing. Applying isotonic regression improved calibration substantially:
+- **Brier Score: 0.187 → 0.068**
 
 **Business translation (Profit Curve):** calibrated probabilities were used to simulate lending outcomes across a range of risk thresholds, converting model output into expected profit in tenge.
-- **Optimal risk cutoff: 18.18%**
-- **Expected profit at optimal threshold: 7.18 billion KZT on the held-out test set**
+- **Optimal risk cutoff: 16.16%**
+- **Expected profit at optimal threshold: 7.14 billion KZT on the held-out test set**
+- **Baseline without a model (approve everyone): 6.34 billion KZT**, so the model adds 0.80 billion KZT
+- Threshold selected on the validation set; gender is not used as a feature
 
    <img width="929" height="555" alt="image" src="https://github.com/user-attachments/assets/5c799741-38b9-4b9a-be55-4112e6537526" />
 
@@ -64,11 +66,11 @@ The analysis follows a deliberate, defensible sequence:
 
 | Metric | Value |
 |---|---|
-| ROC-AUC (test set) | 0.759 |
-| ROC-AUC (5-fold CV, mean ± std) | 0.7552 ± 0.0037 |
-| Brier Score (uncalibrated) | 0.189 |
+| ROC-AUC (test set) | 0.757 |
+| ROC-AUC (5-fold CV, mean ± std) | 0.7536 ± 0.0033 |
+| Brier Score (uncalibrated) | 0.187 |
 | Brier Score (calibrated, isotonic) | 0.068 |
-| Optimal decision threshold | 18.18% predicted risk |
+| Optimal decision threshold | 16.16% predicted risk |
 | Strongest predictors | EXT_SOURCE_1/2/3, age, credit-to-income ratio |
 
 ## 🛠️ Tech Stack
@@ -86,7 +88,7 @@ The analysis follows a deliberate, defensible sequence:
 1. Clone the repository
 2. Install dependencies: `pip install -r requirements.txt`
 3. Download the [Home Credit Default Risk dataset](https://www.kaggle.com/c/home-credit-default-risk/data) from Kaggle (`application_train.csv`) and place it in the project root
-4. Open and run `notebooks/home_credit_default_risk_analysis.ipynb`
+4. Open and run `notebooks_homecredit.ipynb`
 
 ## 📌 Data Source
 
