@@ -5,3 +5,5 @@ lightgbm
 shap
 matplotlib
 seaborn
+scipy
+jupyter
